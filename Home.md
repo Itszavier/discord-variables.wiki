@@ -15,12 +15,47 @@ To install `discordjs-variables` and its dependencies, run the following command
 ```bash
 npm install discordjs-variables
 ```
-setup
 
-```
+```js
+const { Transformer, createRule, RuleStore } = require("discordjs-variables");
+const { Client, GatewayIntentBits } = require("discord.js");
 
+// Define rules for replacing placeholders
+const rules = new RuleStore([
+  // Replace {username} with the author's ID
+  createRule("{username}", "messageCreate", (message) => message.author.id),
+
+  // Replace {name} with the author's display name
+  createRule("{name}", "messageCreate", (message) => message.author.displayName),
+]);
+
+// Create and set up the Discord client
+const bot = new Client({
+  intents: [
+    GatewayIntentBits.MessageContent,
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+  ],
+});
+
+// Set up the Transformer with the rules
+const transformer = new Transformer({ collection: [rules] });
+
+// Handle new messages
+bot.on("messageCreate", (message) => {
+  if (message.author.bot) return; // Ignore bot messages
+
+  // Transform the message content
+  const parsedContent = transformer.parse(message.content, "messageCreate", message);
+
+  // Send the transformed message
+  message.channel.send(parsedContent);
+});
+
+// Log in to Discord
+bot.login("your token");
 ```
 
 > [!TIP]  
-> You can separate the the `Rules` class a different file and export it if you need tio.
+> You can separate the the `RuleStore` class in a different file and export it if needed.
 
