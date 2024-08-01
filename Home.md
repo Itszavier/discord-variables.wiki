@@ -1,6 +1,6 @@
 
 
-## introduction
+## Introduction
 
 
 Discord Variables is an open-source npm package that makes it easy to create customizable messages for your Discord bot. With this tool, you can use placeholders like `{{username}}` to automatically insert things like the user's name or mention them in your bot's messages.
