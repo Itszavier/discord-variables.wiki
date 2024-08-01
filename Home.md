@@ -10,3 +10,17 @@ This lets users personalize how the bot talks, making it more fun and interactiv
 
 ## Installation
 
+To install `discordjs-variables` and its dependencies, run the following command:
+
+```bash
+npm install discordjs-variables
+```
+setup
+
+```
+
+```
+
+> [!TIP]  
+> You can separate the the `Rules` class a different file and export it if you need tio.
+
