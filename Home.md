@@ -16,6 +16,8 @@ To install `discordjs-variables` and its dependencies, run the following command
 npm install discordjs-variables
 ```
 
+Setup example
+
 ```js
 const { Transformer, createRule, RuleStore } = require("discordjs-variables");
 const { Client, GatewayIntentBits } = require("discord.js");
@@ -55,6 +57,7 @@ bot.on("messageCreate", (message) => {
 // Log in to Discord
 bot.login("your token");
 ```
+
 
 > [!TIP]  
 > You can separate the the `RuleStore` class in a different file and export it if needed.
