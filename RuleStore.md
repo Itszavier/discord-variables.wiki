@@ -7,7 +7,7 @@ The `RuleStore` class provides an organized way to manage transformation rules f
   - `rules`: An array of `Rule` objects that define how text should be transformed.
 - **Returns:** A `RuleStore` instance that can be used to apply and manage the rules.
 
-Example without [`createRule`](https://github.com/Itszavier/discord-variables/wiki/CreateRule/) function
+Example without [createRule](https://github.com/Itszavier/discord-variables/wiki/CreateRule/) function
 
 ```js
 const rules = new RuleStore([
