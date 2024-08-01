@@ -21,3 +21,13 @@ const rules = new RuleStore([
 ]);
 
 ```
+
+Example with [createRule](https://github.com/Itszavier/discord-variables/wiki/CreateRule/) function to maintain TypeScript types:
+
+```ts
+const rules = new RuleStore([
+  createRule("{username}", "interactionCreate", (interaction) => {
+    return interaction.member?.user.username;
+  }),
+]);
+```
